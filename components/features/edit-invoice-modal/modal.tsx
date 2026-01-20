@@ -10,7 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ".
 export function InvoiceModal() {
   const { isOpen, closeInvoice, invoice } = useInvoiceModalStore();
 
-  console.log("InvoiceModal render - isOpen:", isOpen, "invoiceId:", invoice);
+  if (!invoice) return;
 
   return (
     <Dialog
@@ -23,30 +23,30 @@ export function InvoiceModal() {
     >
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>#{invoice?.invoiceNumber}</DialogTitle>
-          <DialogDescription>{invoice?.description}</DialogDescription>
+          <DialogTitle>#{invoice.invoiceNumber}</DialogTitle>
+          <DialogDescription>{invoice.description}</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           <div className="flex-row-between max-w-50">
             <article>
               <h3 className="text-sm text-gray-600">Issued On:</h3>
-              <DateFormatted date={invoice!.dateIssued} />
+              <DateFormatted date={invoice.dateIssued} />
             </article>
             <article>
               <h3 className="text-sm text-gray-600">Due On:</h3>
-              <DateFormatted date={invoice!.dateDue} />
+              <DateFormatted date={invoice.dateDue} />
             </article>
           </div>
 
           <article>
             <p className="text-sm text-gray-600">Invoice for:</p>
             <h3 className="space-y-2">
-              <span>{invoice?.client}</span>
+              <span>{invoice.client}</span>
             </h3>
-            <p className="text-sm text-gray-600">{invoice?.address}</p>
+            <p className="text-sm text-gray-600">{invoice.address}</p>
           </article>
 
-          <ItemsTable items={invoice!.items} />
+          <ItemsTable items={invoice.items} />
         </div>
       </DialogContent>
     </Dialog>
