@@ -9,8 +9,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ".
 import { ClientDetails } from "@/components/shared/client-details";
 
 export function InvoiceModal() {
-  const { isOpen, closeInvoice, invoice } = useInvoiceModalStore();
-
+  const isOpen = useInvoiceModalStore((state) => state.isOpen);
+  const invoice = useInvoiceModalStore((state) => state.invoice);
+  const closeInvoice = useInvoiceModalStore((state) => state.closeInvoice);
+  console.log(invoice, isOpen);
   if (!invoice) return;
 
   return (

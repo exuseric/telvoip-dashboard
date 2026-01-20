@@ -2,19 +2,22 @@
 
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import useCreateInvoiceStore from "@/stores/create-invoice-store";
-import { CopyIcon, XIcon } from "lucide-react";
-import AddInvoiceItem from "./components/add-invoice-item";
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "./ui/sheet";
-import { generateInvoiceNumber } from "./lib/utils/generate-invoice-number";
-import useInvoiceStore from "@/stores/invoice-store";
-import { useState } from "react";
-import { Client, Invoice, InvoiceItem } from "@/types";
 import { useClientStore } from "@/stores/client-store";
+import useCreateInvoiceStore from "@/stores/create-invoice-store";
+import useInvoiceStore from "@/stores/invoice-store";
+import { Invoice, InvoiceItem } from "@/types";
+import { CopyIcon, XIcon } from "lucide-react";
+import { useState } from "react";
+import AddInvoiceItem from "./components/add-invoice-item";
+import { generateInvoiceNumber } from "./lib/utils/generate-invoice-number";
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "./ui/sheet";
 
 export function CreateInvoiceSheet() {
-  const { isOpen, closeSheet } = useCreateInvoiceStore();
-  const { addInvoice, invoices } = useInvoiceStore();
+  const isOpen = useCreateInvoiceStore((state) => state.isOpen);
+  const closeSheet = useCreateInvoiceStore((state) => state.closeSheet);
+  const addInvoice = useInvoiceStore((state) => state.addInvoice);
+  const invoices = useInvoiceStore((state) => state.invoices);
+
   const [items, setItems] = useState<InvoiceItem[]>([{ id: 1, title: "", quantity: 0, price: 0, total: 0 }]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [clientId, setClientId] = useState<string>("");
@@ -38,6 +41,7 @@ export function CreateInvoiceSheet() {
     };
     console.log(data);
     addInvoice(data);
+    console.log(invoices);
     closeSheet();
 
     // Reset form

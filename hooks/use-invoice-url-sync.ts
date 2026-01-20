@@ -7,7 +7,9 @@ import useInvoiceModalStore from "@/stores/invoice-store";
 export function useInvoiceUrlSync() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { invoiceNumber, setInvoiceNumber, isOpen } = useInvoiceModalStore();
+  const isOpen = useInvoiceModalStore((state) => state.isOpen);
+  const invoiceNumber = useInvoiceModalStore((state) => state.invoiceNumber);
+  const setInvoiceNumber = useInvoiceModalStore((state) => state.setInvoiceNumber);
 
   const prevInvoiceNumberRef = useRef<string | null>(invoiceNumber);
   const prevUrlInvoiceNumberRef = useRef<string | null>(null);
@@ -21,6 +23,7 @@ export function useInvoiceUrlSync() {
     if (urlChanged) {
       if (urlInvoiceNumber !== invoiceNumber) {
         setInvoiceNumber(urlInvoiceNumber ?? "");
+        console.log(isOpen, invoiceNumber);
       }
       prevUrlInvoiceNumberRef.current = urlInvoiceNumber;
     } else if (storeChanged) {
