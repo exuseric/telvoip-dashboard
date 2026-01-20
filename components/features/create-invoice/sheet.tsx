@@ -1,15 +1,37 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CopyIcon } from "lucide-react";
+import { CopyIcon, XIcon } from "lucide-react";
 import AddInvoiceItem from "./components/add-invoice-item";
-import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "./ui/sheet";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "./ui/sheet";
+import useCreateInvoiceStore from "@/srore/create-invoice-store";
 
 export function CreateInvoiceSheet() {
+  const { isOpen, closeSheet } = useCreateInvoiceStore();
+
   return (
-    <Sheet open={true}>
+    <Sheet open={isOpen}>
       <SheetContent side="right">
-        <SheetHeader>
-          <SheetTitle>Create New Invoice</SheetTitle>
+        <SheetHeader className="relative">
+          <SheetTitle className="flex-row-between">
+            Create New Invoice
+            <SheetClose asChild>
+              <Button variant="ghost" onClick={closeSheet}>
+                <XIcon className="size-4" />
+                <span className="sr-only">Close the create invoice sheet</span>
+              </Button>
+            </SheetClose>
+          </SheetTitle>
           <div className="flex-row-between">
             <SheetDescription> #INV-001 </SheetDescription>
             <Button variant="ghost" size="sm" className="uppercase text-xs text-primary">
