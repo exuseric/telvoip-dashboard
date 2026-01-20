@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { PlusIcon } from "lucide-react";
 import InvoiceTable from "./invoice-table";
-import useCreateInvoiceStore from "@/srore/create-invoice-store";
+import useCreateInvoiceStore from "@/stores/create-invoice-store";
 
 export default function InvoiceSummary() {
   const { openSheet } = useCreateInvoiceStore();

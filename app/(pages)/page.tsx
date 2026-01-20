@@ -1,8 +1,10 @@
 import { CreateInvoiceSheet } from "@/components/features/create-invoice";
+import { InvoiceModal } from "@/components/features/edit-invoice-modal";
 import InvoiceSummary from "@/components/features/invoice-summary-table/invoice-summary";
 import { PaymentsSummaryCard } from "@/components/features/payments-summary-card";
 import PublicNote from "@/components/features/public-note/public-note";
 import { UserAccountDropdown } from "@/components/features/user-account-dropdown";
+import InvoiceUrlSyncProvider from "@/components/shared/inventory-sync-provider";
 
 export default function Payments() {
   return (
@@ -17,7 +19,10 @@ export default function Payments() {
         <PaymentsSummaryCard />
         <PublicNote />
       </div>
-      <InvoiceSummary />
+      <InvoiceUrlSyncProvider>
+        <InvoiceSummary />
+        <InvoiceModal />
+      </InvoiceUrlSyncProvider>
       <CreateInvoiceSheet />
     </section>
   );

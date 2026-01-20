@@ -3,8 +3,8 @@ import DateFormatted from "@/components/shared/date-formatted";
 import { Badge } from "@/components/shared/ui/badge";
 import { CheckIcon, CircleIcon } from "lucide-react";
 import Link from "next/link";
-import { Invoice } from "../types";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./ui/table";
+import { Invoice } from "@/types";
 
 export default function InvoiceTable({ data }: { data: Invoice[] }) {
   const getStatusVariant = (status: Invoice["status"]) => {
@@ -44,7 +44,7 @@ export default function InvoiceTable({ data }: { data: Invoice[] }) {
               </Link>
             </TableCell>
             <TableCell>
-              <DateFormatted date={invoice.date} />
+              <DateFormatted date={invoice.dateDue} />
             </TableCell>
             <TableCell>{invoice.client}</TableCell>
             <TableCell>

@@ -4,23 +4,16 @@ import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AmountWithCurrency from "@/components/shared/amount-with-currency";
-
-type InvoiceItem = {
-  id: number;
-  item: string;
-  quantity: string;
-  price: number;
-  total: number;
-};
+import type { InvoiceItem } from "@/types";
 
 type Field = keyof Omit<InvoiceItem, "id" | "total">;
 
 export default function AddInvoiceItem() {
-  const [rows, setRows] = useState<InvoiceItem[]>([{ id: 1, item: "", quantity: "", price: 0, total: 0 }]);
+  const [rows, setRows] = useState<InvoiceItem[]>([{ id: 1, title: "", quantity: 0, price: 0, total: 0 }]);
 
   const addRow = () => {
     const newId = Math.max(...rows.map((row) => row.id), 0) + 1;
-    setRows([...rows, { id: newId, item: "", quantity: "", price: 0, total: 0 }]);
+    setRows([...rows, { id: newId, title: "", quantity: 0, price: 0, total: 0 }]);
   };
 
   const removeRow = (id: number) => {
@@ -68,8 +61,8 @@ export default function AddInvoiceItem() {
                 <div className="w-62.5 h-10">
                   <input
                     type="text"
-                    value={row.item}
-                    onChange={(e) => updateRow({ id: row.id, field: "item", value: e.target.value })}
+                    value={row.title}
+                    onChange={(e) => updateRow({ id: row.id, field: "title", value: e.target.value })}
                     placeholder="Item description"
                     className="w-full h-full border border-input px-3"
                   />

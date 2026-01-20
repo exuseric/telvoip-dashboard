@@ -14,7 +14,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "./ui/sheet";
-import useCreateInvoiceStore from "@/srore/create-invoice-store";
+import useCreateInvoiceStore from "@/stores/create-invoice-store";
 
 export function CreateInvoiceSheet() {
   const { isOpen, closeSheet } = useCreateInvoiceStore();
