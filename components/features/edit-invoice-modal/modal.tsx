@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import useInvoiceModalStore from "@/stores/invoice-store";
 import { InvoiceItem } from "@/types";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./components/table";
+import { ClientDetails } from "@/components/shared/client-details";
 
 export function InvoiceModal() {
   const { isOpen, closeInvoice, invoice } = useInvoiceModalStore();
@@ -38,13 +39,10 @@ export function InvoiceModal() {
             </article>
           </div>
 
-          <article>
+          <div>
             <p className="text-sm text-gray-600">Invoice for:</p>
-            <h3 className="space-y-2">
-              <span>{invoice.client}</span>
-            </h3>
-            <p className="text-sm text-gray-600">{invoice.address}</p>
-          </article>
+            <ClientDetails id={invoice.client} />
+          </div>
 
           <ItemsTable items={invoice.items} />
         </div>

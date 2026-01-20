@@ -3,12 +3,12 @@ export type Invoice = {
   invoiceNumber: string;
   dateIssued: string;
   dateDue: string;
-  client: string;
-  address: string;
-  amount: number;
+  client: Client["id"];
+  recurring: boolean;
   status: "paid" | "pending" | "draft";
   items: InvoiceItem[];
   total: number;
+  notes: string;
 };
 
 export type InvoiceItem = {
@@ -17,4 +17,11 @@ export type InvoiceItem = {
   quantity: number;
   price: number;
   total: number;
+};
+
+export type Client = {
+  id: number;
+  name: string;
+  email: string;
+  address: string;
 };

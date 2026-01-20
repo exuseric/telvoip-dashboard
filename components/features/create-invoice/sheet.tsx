@@ -2,22 +2,48 @@
 
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import useCreateInvoiceStore from "@/stores/create-invoice-store";
 import { CopyIcon, XIcon } from "lucide-react";
 import AddInvoiceItem from "./components/add-invoice-item";
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "./ui/sheet";
-import useCreateInvoiceStore from "@/stores/create-invoice-store";
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "./ui/sheet";
+import { generateInvoiceNumber } from "./lib/utils/generate-invoice-number";
+import useInvoiceStore from "@/stores/invoice-store";
+import { useState } from "react";
+import { Client, Invoice, InvoiceItem } from "@/types";
+import { useClientStore } from "@/stores/client-store";
 
 export function CreateInvoiceSheet() {
   const { isOpen, closeSheet } = useCreateInvoiceStore();
+  const { addInvoice, invoices } = useInvoiceStore();
+  const [items, setItems] = useState<InvoiceItem[]>([{ id: 1, title: "", quantity: 0, price: 0, total: 0 }]);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [clientId, setClientId] = useState<string>("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>, status: Invoice["status"] = "pending") => {
+    e.preventDefault();
+    setErrors({});
+
+    const formData = new FormData(e.currentTarget);
+    const data = {
+      invoiceNumber: generateInvoiceNumber(invoices),
+      client: Number(clientId),
+      description: formData.get("description") as string,
+      dateIssued: formData.get("created_at") as string,
+      dateDue: formData.get("due_at") as string,
+      recurring: formData.get("recurring") === "recurring",
+      items,
+      status,
+      notes: formData.get("notes") as string,
+      total: items.reduce((sum, item) => sum + item.total, 0),
+    };
+    console.log(data);
+    addInvoice(data);
+    closeSheet();
+
+    // Reset form
+    e.currentTarget.reset();
+    setItems([{ id: 1, title: "", quantity: 0, price: 0, total: 0 }]);
+  };
 
   return (
     <Sheet open={isOpen}>
@@ -41,49 +67,58 @@ export function CreateInvoiceSheet() {
           </div>
         </SheetHeader>
         <div className="px-4 overflow-y-auto overscroll-y-contain max-h-full hide-scrollbar">
-          <InvoiceRecipientEmail />
-          <CreateInvoiceForm />
+          <InvoiceRecipientEmail value={clientId} onChange={setClientId} error={errors.clientId} />
+          <CreateInvoiceForm items={items} setItems={setItems} onSubmit={handleSubmit} errors={errors} />
         </div>
-
-        <SheetFooter className="border-t border-t-foreground/20">
-          <div className="flex-row-between">
-            <Button variant="ghost" className="text-primary uppercase">
-              Preview
-            </Button>
-            <div className="flex-row-between w-fit gap-x-2">
-              <Button type="button" variant="outline" className="uppercase font-normal">
-                Save as draft
-              </Button>
-              <Button type="submit" className="uppercase">
-                Send
-              </Button>
-            </div>
-          </div>
-        </SheetFooter>
       </SheetContent>
     </Sheet>
   );
 }
 
-function InvoiceRecipientEmail() {
+function InvoiceRecipientEmail({
+  value,
+  onChange,
+  error,
+}: {
+  value: string | undefined;
+  onChange: (value: string) => void;
+  error?: string;
+}) {
+  const { clients } = useClientStore();
+
   return (
     <section className="bg-primary-elevated-1 border-2 border-primary/20 p-3 rounded-md flex flex-col gap-y-2">
       <h3>Recipient Email</h3>
-      <Select defaultValue="alex@email.com">
+      <Select value={String(value)} onValueChange={onChange}>
         <SelectTrigger className="w-full">
           <SelectValue placeholder="Choose Recipient" />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="alex@email.com">Alex Parkinson(alex@email.com)</SelectItem>
+          {clients.map((client) => (
+            <SelectItem value={String(client.id)} key={client.id}>
+              {client.name}({client.email})
+            </SelectItem>
+          ))}
         </SelectContent>
       </Select>
+      {error && <p className="text-red-500 text-xs">{error}</p>}
     </section>
   );
 }
 
-function CreateInvoiceForm() {
+function CreateInvoiceForm({
+  items,
+  setItems,
+  onSubmit,
+  errors,
+}: {
+  items: InvoiceItem[];
+  setItems: (items: InvoiceItem[]) => void;
+  onSubmit: (e: React.FormEvent<HTMLFormElement>, status: "pending" | "draft") => void;
+  errors: Record<string, string>;
+}) {
   return (
-    <form className="flex-col-start gap-y-3 my-4" id="createInvoiceForm">
+    <form onSubmit={(e) => onSubmit(e, "pending")} className="flex-col-start gap-y-3 my-4" id="createInvoiceForm">
       <div className="form-group">
         <label htmlFor="description">Project / Description</label>
         <input
@@ -91,17 +126,21 @@ function CreateInvoiceForm() {
           id="description"
           name="description"
           placeholder="Enter Project / Description"
+          required
           className="w-full px-3 py-1 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
         />
+        {errors.description && <p className="text-red-500 text-xs mt-1">{errors.description}</p>}
       </div>
       <div className="flex-row-between gap-x-4 w-full">
         <div className="form-group">
           <label htmlFor="created_at">Issued On</label>
-          <input type="date" id="created_at" name="created_at" placeholder="Issued On" />
+          <input type="date" id="created_at" name="created_at" placeholder="Issued On" required />
+          {errors.created_at && <p className="text-red-500 text-xs mt-1">{errors.created_at}</p>}
         </div>
         <div className="form-group">
           <label htmlFor="due_at">Due On</label>
-          <input type="date" id="due_at" name="due_at" placeholder="Due On" />
+          <input type="date" id="due_at" name="due_at" placeholder="Due On" required />
+          {errors.due_at && <p className="text-red-500 text-xs mt-1">{errors.due_at}</p>}
         </div>
       </div>
 
@@ -112,11 +151,26 @@ function CreateInvoiceForm() {
         </label>
       </div>
 
-      <AddInvoiceItem />
+      <AddInvoiceItem items={items} setItems={setItems} />
+      {errors.items && <p className="text-red-500 text-xs mt-1">{errors.items}</p>}
 
       <div className="form-group">
         <label htmlFor="notes">Additional Notes</label>
         <textarea name="notes" id="notes" cols={100} className="resize-none"></textarea>
+      </div>
+
+      <div className="flex-row-between sticky bottom-0 inset-x-0 w-full z-50 py-4 bg-background">
+        <Button variant="ghost" className="text-primary uppercase">
+          Preview
+        </Button>
+        <div className="flex-row-between w-fit gap-x-2">
+          <Button type="submit" variant="outline" className="uppercase font-normal">
+            Save as draft
+          </Button>
+          <Button type="submit" className="uppercase">
+            Send
+          </Button>
+        </div>
       </div>
     </form>
   );

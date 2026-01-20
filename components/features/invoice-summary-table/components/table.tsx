@@ -1,10 +1,11 @@
 import AmountWithCurrency from "@/components/shared/amount-with-currency";
+import { ClientName } from "@/components/shared/client-details";
 import DateFormatted from "@/components/shared/date-formatted";
 import { Badge } from "@/components/shared/ui/badge";
+import { Invoice } from "@/types";
 import { CheckIcon, CircleIcon } from "lucide-react";
 import Link from "next/link";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./ui/table";
-import { Invoice } from "@/types";
 
 export default function InvoiceTable({ data }: { data: Invoice[] }) {
   const getStatusVariant = (status: Invoice["status"]) => {
@@ -46,9 +47,11 @@ export default function InvoiceTable({ data }: { data: Invoice[] }) {
             <TableCell>
               <DateFormatted date={invoice.dateDue} />
             </TableCell>
-            <TableCell>{invoice.client}</TableCell>
             <TableCell>
-              <AmountWithCurrency amount={invoice.amount} className="justify-end!" />
+              <ClientName id={invoice.client} />
+            </TableCell>
+            <TableCell>
+              <AmountWithCurrency amount={invoice.total} className="justify-end!" />
             </TableCell>
             <TableCell className="text-right">
               <Badge variant={getStatusVariant(invoice.status)} className="capitalize">
