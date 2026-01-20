@@ -143,3 +143,30 @@
 @utility flex-row-between {
     @apply flex flex-row items-center justify-between;
 }
+
+@utility flex-col-start {
+    @apply flex flex-col items-start justify-start;
+}
+@utility flex-row-start {
+    @apply flex flex-row items-center justify-start;
+}
+
+@utility form-group {
+    & > label {
+        @apply text-sm w-full text-gray-600;
+    }
+
+    & > input,
+    & > textarea {
+        @apply w-full max-w-full px-3 py-1 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary;
+    }
+    @apply flex-col-start w-full gap-y-1;
+}
+
+@utility hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}

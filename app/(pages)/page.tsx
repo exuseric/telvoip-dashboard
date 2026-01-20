@@ -1,3 +1,4 @@
+import { CreateInvoiceSheet } from "@/components/features/create-invoice";
 import InvoiceSummary from "@/components/features/invoice-summary-table/invoice-summary";
 import { PaymentsSummaryCard } from "@/components/features/payments-summary-card";
 import PublicNote from "@/components/features/public-note/public-note";
@@ -17,6 +18,7 @@ export default function Payments() {
         <PublicNote />
       </div>
       <InvoiceSummary />
+      <CreateInvoiceSheet />
     </section>
   );
 }
