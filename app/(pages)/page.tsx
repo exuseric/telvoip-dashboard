@@ -5,6 +5,7 @@ import { PaymentsSummaryCard } from "@/components/features/payments-summary-card
 import PublicNote from "@/components/features/public-note/public-note";
 import { UserAccountDropdown } from "@/components/features/user-account-dropdown";
 import InvoiceUrlSyncProvider from "@/components/shared/inventory-sync-provider";
+import { Suspense } from "react";
 
 export default function Payments() {
   return (
@@ -19,10 +20,12 @@ export default function Payments() {
         <PaymentsSummaryCard />
         <PublicNote />
       </div>
-      <InvoiceUrlSyncProvider>
-        <InvoiceSummary />
-        <InvoiceModal />
-      </InvoiceUrlSyncProvider>
+      <Suspense>
+        <InvoiceUrlSyncProvider>
+          <InvoiceSummary />
+          <InvoiceModal />
+        </InvoiceUrlSyncProvider>
+      </Suspense>
       <CreateInvoiceSheet />
     </section>
   );
