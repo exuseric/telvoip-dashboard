@@ -1,3 +1,4 @@
+import InvoiceSummary from "@/components/features/invoice-summary-table/invoice-summary";
 import { PaymentsSummaryCard } from "@/components/features/payments-summary-card";
 import PublicNote from "@/components/features/public-note/public-note";
 import { UserAccountDropdown } from "@/components/features/user-account-dropdown";
@@ -15,6 +16,7 @@ export default function Payments() {
         <PaymentsSummaryCard />
         <PublicNote />
       </div>
+      <InvoiceSummary />
     </section>
   );
 }
