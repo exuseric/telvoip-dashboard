@@ -2,6 +2,7 @@ import { Invoice } from "@/types";
 
 export const invoices: Invoice[] = [
   {
+    description: "January consulting and planning services",
     invoiceNumber: "INV-1001",
     dateIssued: "2025-01-05",
     dateDue: "2025-01-20",
@@ -16,6 +17,7 @@ export const invoices: Invoice[] = [
     total: 1200,
   },
   {
+    description: "UI design for internal dashboard",
     invoiceNumber: "INV-1002",
     dateIssued: "2025-01-07",
     dateDue: "2025-01-22",
@@ -27,6 +29,7 @@ export const invoices: Invoice[] = [
     total: 850,
   },
   {
+    description: "Brand logo revision round",
     invoiceNumber: "INV-1003",
     dateIssued: "2025-01-10",
     dateDue: "2025-01-25",
@@ -38,6 +41,7 @@ export const invoices: Invoice[] = [
     total: 450,
   },
   {
+    description: "Backend feature development and review",
     invoiceNumber: "INV-1004",
     dateIssued: "2025-01-12",
     dateDue: "2025-01-27",
@@ -52,6 +56,7 @@ export const invoices: Invoice[] = [
     total: 2300,
   },
   {
+    description: "Bug fixing and stability improvements",
     invoiceNumber: "INV-1005",
     dateIssued: "2025-01-15",
     dateDue: "2025-01-30",
@@ -63,6 +68,7 @@ export const invoices: Invoice[] = [
     total: 640,
   },
   {
+    description: "Healthcare API integration",
     invoiceNumber: "INV-1006",
     dateIssued: "2025-01-18",
     dateDue: "2025-02-02",
@@ -74,6 +80,7 @@ export const invoices: Invoice[] = [
     total: 1500,
   },
   {
+    description: "Animation asset production",
     invoiceNumber: "INV-1007",
     dateIssued: "2025-01-20",
     dateDue: "2025-02-04",
@@ -88,6 +95,7 @@ export const invoices: Invoice[] = [
     total: 980,
   },
   {
+    description: "Application security audit",
     invoiceNumber: "INV-1008",
     dateIssued: "2025-01-22",
     dateDue: "2025-02-06",
@@ -99,6 +107,7 @@ export const invoices: Invoice[] = [
     total: 2100,
   },
   {
+    description: "Editorial and proofreading services",
     invoiceNumber: "INV-1009",
     dateIssued: "2025-01-25",
     dateDue: "2025-02-09",
@@ -113,6 +122,7 @@ export const invoices: Invoice[] = [
     total: 760,
   },
   {
+    description: "System performance optimization",
     invoiceNumber: "INV-1010",
     dateIssued: "2025-01-27",
     dateDue: "2025-02-11",
@@ -124,6 +134,7 @@ export const invoices: Invoice[] = [
     total: 1800,
   },
   {
+    description: "Educational platform setup",
     invoiceNumber: "INV-1011",
     dateIssued: "2025-02-01",
     dateDue: "2025-02-16",
@@ -135,6 +146,7 @@ export const invoices: Invoice[] = [
     total: 520,
   },
   {
+    description: "ERP system customization and migration",
     invoiceNumber: "INV-1012",
     dateIssued: "2025-02-03",
     dateDue: "2025-02-18",
@@ -149,6 +161,7 @@ export const invoices: Invoice[] = [
     total: 2750,
   },
   {
+    description: "Real estate website refresh",
     invoiceNumber: "INV-1013",
     dateIssued: "2025-02-05",
     dateDue: "2025-02-20",
@@ -160,6 +173,7 @@ export const invoices: Invoice[] = [
     total: 900,
   },
   {
+    description: "Audio mixing support",
     invoiceNumber: "INV-1014",
     dateIssued: "2025-02-07",
     dateDue: "2025-02-22",
@@ -171,6 +185,7 @@ export const invoices: Invoice[] = [
     total: 660,
   },
   {
+    description: "Booking system maintenance",
     invoiceNumber: "INV-1015",
     dateIssued: "2025-02-10",
     dateDue: "2025-02-25",
@@ -182,6 +197,7 @@ export const invoices: Invoice[] = [
     total: 1340,
   },
   {
+    description: "Advanced data modeling",
     invoiceNumber: "INV-1016",
     dateIssued: "2025-02-12",
     dateDue: "2025-02-27",
@@ -193,6 +209,7 @@ export const invoices: Invoice[] = [
     total: 3200,
   },
   {
+    description: "Inventory automation script",
     invoiceNumber: "INV-1017",
     dateIssued: "2025-02-14",
     dateDue: "2025-03-01",
@@ -204,6 +221,7 @@ export const invoices: Invoice[] = [
     total: 740,
   },
   {
+    description: "Architectural 3D visualization",
     invoiceNumber: "INV-1018",
     dateIssued: "2025-02-16",
     dateDue: "2025-03-03",
@@ -215,6 +233,7 @@ export const invoices: Invoice[] = [
     total: 1950,
   },
   {
+    description: "Fitness landing page design",
     invoiceNumber: "INV-1019",
     dateIssued: "2025-02-18",
     dateDue: "2025-03-05",
@@ -226,6 +245,7 @@ export const invoices: Invoice[] = [
     total: 560,
   },
   {
+    description: "Analytics dashboard development",
     invoiceNumber: "INV-1020",
     dateIssued: "2025-02-20",
     dateDue: "2025-03-07",
