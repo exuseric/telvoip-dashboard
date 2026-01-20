@@ -20,9 +20,9 @@ const data = {
 
 export default function TotalPaymentsSummary() {
   return (
-    <article className="grid grid-cols-[1fr_auto] items-start gap-x-8 w-full">
+    <article className="grid grid-cols-[1fr_auto] items-center justify-center gap-x-8 w-full h-full">
       <Summary summary={data.summary} />
-      <div className="flex flex-col gap-y-3 items-start justify-start h-full">
+      <div className="flex flex-col gap-y-3 items-start justify-center h-full">
         {data.payments.map((payment, idx) => (
           <Payments key={idx} payment={payment} />
         ))}
@@ -33,7 +33,7 @@ export default function TotalPaymentsSummary() {
 
 function Summary({ summary }: { summary: (typeof data)["summary"] }) {
   return (
-    <header className="flex flex-col items-start justify-between gap-y-1 h-full">
+    <header className="flex flex-col items-start justify-center gap-y-2 h-full">
       <span>
         <h2 className="uppercase text-gray-400 text-sm tracking-[1.5]">Total Received</h2>
         <AmountWithCurrency amount={summary.amount} className="text-3xl" />

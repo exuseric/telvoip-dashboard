@@ -131,3 +131,11 @@
         @apply bg-background text-foreground;
     }
 }
+
+@utility card {
+    @apply bg-white p-4 h-full w-full rounded-sm shadow-sm;
+}
+
+@utility container {
+    @apply w-full max-w-5xl;
+}

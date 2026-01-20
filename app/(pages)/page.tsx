@@ -1,17 +1,19 @@
 import { PaymentsSummaryCard } from "@/components/features/payments-summary-card";
+import PublicNote from "@/components/features/public-note/public-note";
 import { UserAccountDropdown } from "@/components/features/user-account-dropdown";
 
 export default function Payments() {
   return (
-    <section className="px-8">
+    <section className="px-24">
       <header className="flex flex-row justify-between h-16 shrink-0 items-center gap-2">
         <h1 className="text-lg font-medium">Payments</h1>
 
         <UserAccountDropdown />
       </header>
 
-      <div className="summary grid grid-cols-[30%_1fr]">
+      <div className="container grid grid-cols-[35%_1fr] gap-x-12 justify-between mt-4">
         <PaymentsSummaryCard />
+        <PublicNote />
       </div>
     </section>
   );
