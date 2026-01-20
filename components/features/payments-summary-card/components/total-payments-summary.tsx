@@ -1,5 +1,6 @@
 import AmountWithCurrency from "@/components/shared/amount-with-currency";
 import { Badge } from "@/components/shared/ui/badge";
+import { CircleIcon } from "lucide-react";
 
 const data = {
   summary: {
@@ -47,11 +48,7 @@ function Payments({ payment }: { payment: Partial<(typeof data)["payments"][numb
   return (
     <div className="flex flex-col items-start justify-start">
       <Badge variant={payment.status?.toLowerCase() === "pending" ? "ghost default" : "ghost warning"}>
-        <span className="text-sm flex items-center justify-center w-fit h-fit aspect-square">
-          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48">
-            <path fill="currentColor" stroke="currentColor" strokeWidth="4" d="M24 33a9 9 0 1 0 0-18a9 9 0 0 0 0 18Z" />
-          </svg>
-        </span>
+        <CircleIcon className="size-4 p-0.5 fill-current" />
         <span className="capitalize">{payment.status}</span>
       </Badge>
       <AmountWithCurrency amount={payment.amount!} />
